@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinaleiro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+
+<body>
+  <main>
+    <h1>Sinaleiro</h1>
+    <p>Cada semáforo muda de cor no ritmo da sua própria thread.</p>
+    <form id="cadastro">
+      <label>Nome <input name="nome" required maxlength="60" placeholder="Rua ou praça"></label>
+      <label>Segundos por cor <input name="intervalo" required type="number" min="1" max="60" value="2"></label>
+      <button>Cadastrar</button>
+    </form>
+    <p role="status" id="aviso"></p>
+    <section id="lista" aria-label="Semáforos">Conectando…</section>
+    <!-- Cada cartão representa uma thread. O nome da fase também comunica a cor em texto. -->
+    <template id="modelo">
+      <article>
+        <h2></h2>
+        <div class="luzes" aria-hidden="true"><i data-cor="vermelho"></i><i data-cor="amarelo"></i><i
+            data-cor="verde"></i></div>
+        <strong class="fase"></strong>
+        <p class="dados"></p>
+        <button class="editar">Editar</button> <button class="excluir">Excluir</button>
+      </article>
+    </template>
+  </main>
+</body>
+
+</html>
