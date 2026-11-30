@@ -1,21 +1,111 @@
-:root { color-scheme: dark; font-family: "Segoe UI", sans-serif; background: #14231e; color: #eff7ed; }
-body { margin: 0; }
-main { max-width: 940px; margin: auto; padding: 32px 20px; }
-h1 { font-size: 2.6rem; margin: 0; }
-p { color: #c2d2c8; }
-form, article { border: 1px solid #40594c; border-radius: 12px; background: #20332b; padding: 20px; }
-form { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; }
-label { display: grid; gap: 6px; }
-input, button { padding: 8px 12px; font: inherit; border-radius: 6px; border: 1px solid #6b8475; }
-button { background: #ceeacb; color: #18291d; cursor: pointer; }
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  background: #3d3d3d;
+  color: #eff7ed;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0;
+}
+
+p {
+  color: #c2d2c8;
+}
+
+form,
+article {
+  border: 1px solid #5d5d5d;
+  border-radius: 12px;
+  background: #4d4d4d;
+  padding: 20px;
+}
+
+form {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+input,
+button {
+  padding: 8px 12px;
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid #3d3d3d;
+}
+
+button {
+  background: #1d1d1d;
+  color: #3d3d3d;
+  cursor: pointer;
+}
+
 /* Os semáforos ocupam sempre uma grade de três colunas. */
-#lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-article h2 { margin-top: 0; overflow-wrap: anywhere; }
-.luzes { display: inline-flex; background: #101714; border-radius: 30px; padding: 10px; gap: 8px; vertical-align: middle; margin-right: 8px; }
+#lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+article h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.luzes {
+  display: inline-flex;
+  background: #3d3d3d;
+  border-radius: 30px;
+  padding: 10px;
+  gap: 8px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 /* A opacidade baixa mantém as cores inativas visíveis. A classe ativa acende apenas uma luz. */
-.luzes i { width: 26px; height: 26px; border-radius: 50%; background: currentColor; opacity: .16; }
-[data-cor="vermelho"] { color: #ff7167; }
-[data-cor="amarelo"] { color: #ffcf55; }
-[data-cor="verde"] { color: #69e39b; }
-.luzes i.ativa { opacity: 1; box-shadow: 0 0 8px currentColor; }
-.fase { text-transform: capitalize; }
+.luzes i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .16;
+}
+
+[data-cor="vermelho"] {
+  color: #ff7167;
+}
+
+[data-cor="amarelo"] {
+  color: #ffcf55;
+}
+
+[data-cor="verde"] {
+  color: #69e39b;
+}
+
+.luzes i.ativa {
+  opacity: 1;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.fase {
+  text-transform: capitalize;
+}

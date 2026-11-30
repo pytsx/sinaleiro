@@ -41,7 +41,7 @@ async def lifespan(app):
     cadastrar("Praça Central", 2)
     cadastrar("Rua da Estação", 3)
     try:
-        yield
+        yield # O bloco with do FastAPI aguarda o término do processo e então executa o código de encerramento.
     finally:
         for sinal in semaforos.values():
             sinal.encerrar()

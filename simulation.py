@@ -12,11 +12,11 @@ class Semaforo:
         # O ID identifica o recurso e o nome da thread facilita a inspeção no servidor.
         self.id = uuid4().hex
         self.nome = nome
-        self.intervalo = intervalo
-        self.trocas = 0
-        self.revisao = 0
-        self.encerrado = False
-        self.condicao = Condition()
+        self.intervalo = intervalo 
+        self.trocas = 0 # Conta quantas vezes a cor mudou desde a criação do semáforo.
+        self.revisao = 0 # Conta quantas vezes o intervalo foi alterado desde a criação do semáforo.
+        self.encerrado = False # Indica que a thread deve parar e o recurso ser removido da API.
+        self.condicao = Condition() 
         # Cada semáforo tem seu próprio relógio e continua avançando mesmo sem navegadores abertos.
         self.thread = Thread(target=self.executar, name=f"semaforo-{self.id[:8]}", daemon=True)
         self.thread.start()
@@ -29,21 +29,21 @@ class Semaforo:
                 # A espera libera o lock para consultas e edições. Ao vencer o intervalo,
                 # a thread recupera o lock e registra uma troca de cor.
                 interrompido = self.condicao.wait_for(
-                    lambda: self.encerrado or self.revisao != revisao,
-                    timeout=self.intervalo,
+                    lambda: self.encerrado or self.revisao != revisao, # Acorda se o semáforo for encerrado ou se o intervalo mudar.
+                    timeout=self.intervalo, # Aguarda o intervalo atual, mas pode ser acordado antes se houver alteração do intervalo.
                 )
                 if not interrompido:
-                    self.trocas += 1
+                    self.trocas += 1 # Avança a cor do semáforo, mesmo que não haja navegadores consultando a API.
 
     def atualizar(self, nome, intervalo):
         """Atualiza os dados sob o mesmo lock usado pelo relógio e pelas consultas."""
-        with self.condicao:
+        with self.condicao: # o bloco with garante que a thread do relógio não altere o estado enquanto a API lê ou escreve.
             self.nome = nome
-            if intervalo != self.intervalo:
+            if intervalo != self.intervalo: # Se o intervalo mudou, acorda a thread do relógio para reiniciar a espera com o novo intervalo.
                 self.intervalo = intervalo
                 # A nova revisão acorda somente este relógio e reinicia a espera com o novo intervalo.
                 self.revisao += 1
-                self.condicao.notify()
+                self.condicao.notify() # Acorda a thread do relógio para reiniciar a espera com o novo intervalo.
 
     def estado(self):
         """Retorna um retrato consistente para a resposta JSON da API."""
