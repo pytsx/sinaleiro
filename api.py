@@ -6,7 +6,7 @@ import uvicorn
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from simulation import Semaforo
+from semaforo import Semaforo
 
 # Cada processo mantém seu próprio registro. Na demonstração, todos os clientes usam a mesma API.
 # O registro é compartilhado pelos pedidos atendidos por este processo da API.
@@ -40,6 +40,7 @@ async def lifespan(app):
     # Os intervalos diferentes permitem observar duas threads avançando em ritmos distintos.
     cadastrar("Praça Central", 2)
     cadastrar("Rua da Estação", 3)
+    
     try:
         yield # O bloco with do FastAPI aguarda o término do processo e então executa o código de encerramento.
     finally:

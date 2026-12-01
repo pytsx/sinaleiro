@@ -36,7 +36,7 @@ POST e PUT recebem, por exemplo, `{"nome":"Rua das Flores","intervalo":4}`. O in
 ## Diagrama do sistema distribuído
 
 ```text
-Navegadores da turma
+    Navegadores
         |
         | HTTP (arquivos do painel e operações REST)
         v
